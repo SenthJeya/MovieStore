@@ -9,32 +9,32 @@ import java.util.List;
 
 @RestController
 @CrossOrigin(origins = "http://localhost:5173")
-@RequestMapping("/actors")
+//@RequestMapping("/actors")
 public class ActorController {
     @Autowired
     private ActorService actorService;
 
-    @GetMapping
+    @GetMapping("/actors")
     public List<ActorEntity> getAllActors() {
         return actorService.getAllActors();
     }
 
-    @PostMapping
+    @PostMapping("/actors")
     public ActorEntity createActor(@RequestBody ActorEntity actor) {
         return actorService.saveActor(actor);
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/actors/{id}")
     public ActorEntity getActorById(@PathVariable Long id) {
         return actorService.getActorById(id);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/actors/{id}")
     public ActorEntity updateActor(@PathVariable Long id, @RequestBody ActorEntity actor) {
         return actorService.updateActor(id, actor);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/actors/{id}")
     public void deleteActor(@PathVariable Long id) {
         actorService.deleteActor(id);
     }

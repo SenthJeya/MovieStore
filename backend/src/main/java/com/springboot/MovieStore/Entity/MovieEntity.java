@@ -1,5 +1,6 @@
 package com.springboot.MovieStore.Entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 
 
@@ -18,6 +19,7 @@ public class MovieEntity {
     @Column(name = "poster_url", columnDefinition = "LONGTEXT")
     private String poster_url;
     
+    @JsonProperty("release_year")
     private int releaseYear;
     
     @Column(name = "trailer_url", columnDefinition = "LONGTEXT")

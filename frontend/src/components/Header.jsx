@@ -41,19 +41,19 @@ const Header = () => {
                             </div>
                             <button 
                                 onClick={handleLogout}
-                                className="flex items-center gap-2 bg-secondary/50 hover:bg-accent/10 px-4 py-2 rounded-full font-medium transition-all text-sm border border-white/5 hover:border-accent/40 group text-red-400"
+                                className="flex items-center gap-2 bg-accent hover:bg-red-700 px-5 py-2 rounded-full font-bold transition-all text-sm shadow-lg shadow-accent/20 border border-white/10 group text-white"
                             >
-                                <LogOut className="w-4 h-4" />
+                                <LogOut className="w-4 h-4 group-hover:scale-110 transition-transform" />
                                 <span className="hidden sm:inline">Logout</span>
                             </button>
                         </>
                     ) : (
                         <button 
                             onClick={() => setIsLoginOpen(true)}
-                            className="flex items-center gap-2 bg-secondary/50 hover:bg-accent/10 px-4 py-2 rounded-full font-medium transition-all text-sm border border-white/5 hover:border-accent/40 group"
+                            className="flex items-center gap-2 bg-accent hover:bg-red-700 px-5 py-2 rounded-full font-bold transition-all text-sm shadow-lg shadow-accent/20 border border-white/10 group text-white"
                         >
-                            <User className="w-4 h-4 text-gray-400 group-hover:text-accent" />
-                            <span className="group-hover:text-white text-gray-300">Admin</span>
+                            <User className="w-4 h-4 group-hover:scale-110 transition-transform" />
+                            <span>Admin Login</span>
                         </button>
                     )}
                 </div>

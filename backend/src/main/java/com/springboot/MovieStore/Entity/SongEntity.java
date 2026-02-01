@@ -1,5 +1,6 @@
 package com.springboot.MovieStore.Entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -24,14 +25,17 @@ public class SongEntity {
     private String duration;
     
     @Column(name = "track_number")
+    @JsonProperty("track_number")
     private int trackNumber;
     
     @Column(name = "music_director")
+    @JsonProperty("music_director")
     private String musicDirector;
     
     private String lyricist;
     
     @Column(name = "audio_url", columnDefinition = "LONGTEXT")
+    @JsonProperty("audio_url")
     private String audioUrl;
 
     public SongEntity() {

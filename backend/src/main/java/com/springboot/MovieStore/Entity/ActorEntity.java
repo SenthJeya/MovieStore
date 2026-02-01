@@ -1,7 +1,7 @@
 package com.springboot.MovieStore.Entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.LocalDate;
-
 import jakarta.persistence.*;
 
 @Entity
@@ -12,9 +12,11 @@ public class ActorEntity {
     private Long actor_id;
     
     @Column(name = "first_name")
+    @JsonProperty("first_name")
     private String firstName;
     
     @Column(name = "last_name")
+    @JsonProperty("last_name")
     private String lastName;
     
     private LocalDate dob;
@@ -22,6 +24,7 @@ public class ActorEntity {
     private String nationality;
     
     @Column(name = "profile_photo_url", columnDefinition = "LONGTEXT")
+    @JsonProperty("profile_photo_url")
     private String profilePhotoUrl;
 
     public ActorEntity() {

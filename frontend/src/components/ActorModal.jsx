@@ -4,29 +4,29 @@ import { toast } from 'react-toastify';
 
 const ActorModal = ({ isOpen, onClose, onSubmit, actor = null }) => {
     const [formData, setFormData] = useState({
-        firstName: '',
-        lastName: '',
+        first_name: '',
+        last_name: '',
         dob: '',
         nationality: '',
-        profilePhotoUrl: ''
+        profile_photo_url: ''
     });
 
     useEffect(() => {
         if (actor) {
             setFormData({
-                firstName: actor.firstName || '',
-                lastName: actor.lastName || '',
+                first_name: actor.first_name || '',
+                last_name: actor.last_name || '',
                 dob: actor.dob || '',
                 nationality: actor.nationality || '',
-                profilePhotoUrl: actor.profilePhotoUrl || ''
+                profile_photo_url: actor.profile_photo_url || ''
             });
         } else {
             setFormData({
-                firstName: '',
-                lastName: '',
+                first_name: '',
+                last_name: '',
                 dob: '',
                 nationality: '',
-                profilePhotoUrl: ''
+                profile_photo_url: ''
             });
         }
     }, [actor, isOpen]);
@@ -36,7 +36,7 @@ const ActorModal = ({ isOpen, onClose, onSubmit, actor = null }) => {
     const handleSubmit = (e) => {
         e.preventDefault();
         
-        if (!formData.firstName || !formData.lastName) {
+        if (!formData.first_name || !formData.last_name) {
             toast.error("First and Last name are required!");
             return;
         }
@@ -64,8 +64,8 @@ const ActorModal = ({ isOpen, onClose, onSubmit, actor = null }) => {
                             </label>
                             <input 
                                 type="text" 
-                                value={formData.firstName}
-                                onChange={e => setFormData({...formData, firstName: e.target.value})}
+                                value={formData.first_name}
+                                onChange={e => setFormData({...formData, first_name: e.target.value})}
                                 className="w-full bg-[#2d2d2d] border border-transparent focus:border-accent/50 text-white rounded-lg py-2 px-4 focus:outline-none"
                             />
                         </div>
@@ -75,8 +75,8 @@ const ActorModal = ({ isOpen, onClose, onSubmit, actor = null }) => {
                             </label>
                             <input 
                                 type="text" 
-                                value={formData.lastName}
-                                onChange={e => setFormData({...formData, lastName: e.target.value})}
+                                value={formData.last_name}
+                                onChange={e => setFormData({...formData, last_name: e.target.value})}
                                 className="w-full bg-[#2d2d2d] border border-transparent focus:border-accent/50 text-white rounded-lg py-2 px-4 focus:outline-none"
                             />
                         </div>
@@ -104,8 +104,8 @@ const ActorModal = ({ isOpen, onClose, onSubmit, actor = null }) => {
                         <label className="text-xs font-medium text-gray-400 uppercase">Profile Photo URL</label>
                         <input 
                             type="text" 
-                            value={formData.profilePhotoUrl}
-                            onChange={e => setFormData({...formData, profilePhotoUrl: e.target.value})}
+                            value={formData.profile_photo_url}
+                            onChange={e => setFormData({...formData, profile_photo_url: e.target.value})}
                             className="w-full bg-[#2d2d2d] border border-transparent focus:border-accent/50 text-white rounded-lg py-2 px-4 focus:outline-none"
                         />
                     </div>

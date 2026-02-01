@@ -34,6 +34,9 @@ const MovieDetails = () => {
                 const movieRes = await fetch(`http://localhost:8080/movies/${id}`);
                 const movieData = await movieRes.json();
                 setMovie(movieData);
+                if (movieData && movieData.title) {
+                    document.title = `MovieStore | ${movieData.title}`;
+                }
 
                 const songsRes = await fetch(`http://localhost:8080/movies/${id}/songs`);
                 const songsData = await songsRes.json();
@@ -115,7 +118,7 @@ const MovieDetails = () => {
     };
 
     const handlePlaySong = (song) => {
-        if (!song || (!song.audioUrl && playingSongId !== song.id)) return;
+        if (!song || (!song.audio_url && playingSongId !== song.id)) return;
 
         // If clicking the same song that is already playing
         if (playingSongId === song.id) {
@@ -145,11 +148,11 @@ const MovieDetails = () => {
         setTotalDuration(duration);
 
         // Start new
-        if (isYoutubeLink(song.audioUrl)) {
-            setYoutubePlayerUrl(getYoutubeEmbedUrl(song.audioUrl));
+        if (isYoutubeLink(song.audio_url)) {
+            setYoutubePlayerUrl(getYoutubeEmbedUrl(song.audio_url));
             setPlayingSongId(song.id);
         } else {
-            const audio = new Audio(song.audioUrl);
+            const audio = new Audio(song.audio_url);
             audio.play().catch(e => console.error("Playback failed", e));
             setCurrentAudio(audio);
             setPlayingSongId(song.id);
@@ -221,7 +224,7 @@ const MovieDetails = () => {
                             <h1 className="text-5xl md:text-6xl font-extrabold mb-4 leading-tight">{movie.title}</h1>
 
                             <div className="flex flex-wrap items-center gap-6 text-gray-300 text-sm md:text-base mb-8">
-                                <span className="flex items-center gap-2"><Calendar className="w-4 h-4" /> {movie.releaseYear || 'N/A'}</span>
+                                <span className="flex items-center gap-2"><Calendar className="w-4 h-4" /> {movie.release_year || 'N/A'}</span>
                                 <span className="flex items-center gap-2"><Clock className="w-4 h-4" /> {movie.duration}</span>
                                 <span className="flex items-center gap-2"><User className="w-4 h-4" /> {movie.director}</span>
                             </div>
@@ -272,13 +275,13 @@ const MovieDetails = () => {
                                         <div key={mc.actor.actor_id} className="text-center group">
                                             <div className="relative w-full aspect-square mb-3 overflow-hidden rounded-full border-2 border-white/5 group-hover:border-accent transition-colors">
                                                 <img 
-                                                    src={mc.actor.profilePhotoUrl || 'https://via.placeholder.com/150'} 
-                                                    alt={mc.actor.firstName} 
+                                                    src={mc.actor.profile_photo_url || 'https://via.placeholder.com/150'} 
+                                                    alt={mc.actor.first_name} 
                                                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                                                 />
                                             </div>
                                             <h4 className="text-white font-bold text-sm sm:text-base leading-tight">
-                                                {mc.actor.firstName} {mc.actor.lastName}
+                                                {mc.actor.first_name} {mc.actor.last_name}
                                             </h4>
                                             <p className="text-gray-500 text-xs sm:text-sm mt-0.5">{mc.role}</p>
                                         </div>
@@ -301,12 +304,12 @@ const MovieDetails = () => {
                                         <div key={song.id} className="bg-secondary rounded-xl p-4 flex items-center justify-between hover:bg-white/5 transition-colors border border-white/5 group">
                                             <div className="flex items-center gap-4">
                                                 <div className="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center text-accent font-bold">
-                                                    {song.trackNumber || <Music className="w-5 h-5" />}
+                                                    {song.track_number || <Music className="w-5 h-5" />}
                                                 </div>
                                                 <div>
                                                     <h3 className="font-bold text-white group-hover:text-accent transition-colors">{song.title}</h3>
                                                     <p className="text-sm text-gray-400">
-                                                        {song.musicDirector} • {song.lyricist}
+                                                        {song.music_director} • {song.lyricist}
                                                     </p>
                                                 </div>
                                             </div>
@@ -317,7 +320,7 @@ const MovieDetails = () => {
                                                          : song.duration
                                                      }
                                                  </span>
-                                                 {song.audioUrl && (
+                                                 {song.audio_url && (
                                                      <button 
                                                          onClick={() => handlePlaySong(song)}
                                                          className={`relative w-12 h-12 rounded-full flex items-center justify-center transition-all ${
@@ -378,7 +381,7 @@ const MovieDetails = () => {
                                 </li>
                                 <li className="flex justify-between border-b border-white/5 pb-3">
                                     <span className="text-gray-400">Release Year</span>
-                                    <span className="text-white font-medium">{movie.releaseYear}</span>
+                                    <span className="text-white font-medium">{movie.release_year}</span>
                                 </li>
                             </ul>
                         </div>

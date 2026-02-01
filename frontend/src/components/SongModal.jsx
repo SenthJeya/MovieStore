@@ -6,10 +6,10 @@ const SongModal = ({ isOpen, onClose, onSubmit, song = null }) => {
     const [formData, setFormData] = useState({
         title: '',
         duration: '',
-        trackNumber: '',
-        musicDirector: '',
+        track_number: '',
+        music_director: '',
         lyricist: '',
-        audioUrl: ''
+        audio_url: ''
     });
 
     useEffect(() => {
@@ -17,19 +17,19 @@ const SongModal = ({ isOpen, onClose, onSubmit, song = null }) => {
             setFormData({
                 title: song.title || '',
                 duration: song.duration || '',
-                trackNumber: song.trackNumber || '',
-                musicDirector: song.musicDirector || '',
+                track_number: song.track_number || '',
+                music_director: song.music_director || '',
                 lyricist: song.lyricist || '',
-                audioUrl: song.audioUrl || ''
+                audio_url: song.audio_url || ''
             });
         } else {
             setFormData({
                 title: '',
                 duration: '',
-                trackNumber: '',
-                musicDirector: '',
+                track_number: '',
+                music_director: '',
                 lyricist: '',
-                audioUrl: ''
+                audio_url: ''
             });
         }
     }, [song, isOpen]);
@@ -48,7 +48,7 @@ const SongModal = ({ isOpen, onClose, onSubmit, song = null }) => {
             toast.error("Song duration is required!");
             return;
         }
-        if (!formData.trackNumber) {
+        if (!formData.track_number) {
             toast.error("Track number is required!");
             return;
         }
@@ -100,8 +100,8 @@ const SongModal = ({ isOpen, onClose, onSubmit, song = null }) => {
                             </label>
                             <input 
                                 type="number" 
-                                value={formData.trackNumber}
-                                onChange={e => setFormData({...formData, trackNumber: parseInt(e.target.value) || ''})}
+                                value={formData.track_number}
+                                onChange={e => setFormData({...formData, track_number: parseInt(e.target.value) || ''})}
                                 className="w-full bg-[#2d2d2d] border border-transparent focus:border-accent/50 text-white rounded-lg py-2 px-4 focus:outline-none"
                             />
                         </div>
@@ -112,8 +112,8 @@ const SongModal = ({ isOpen, onClose, onSubmit, song = null }) => {
                             <label className="text-xs font-medium text-gray-400 uppercase">Music Director</label>
                             <input 
                                 type="text" 
-                                value={formData.musicDirector}
-                                onChange={e => setFormData({...formData, musicDirector: e.target.value})}
+                                value={formData.music_director}
+                                onChange={e => setFormData({...formData, music_director: e.target.value})}
                                 className="w-full bg-[#2d2d2d] border border-transparent focus:border-accent/50 text-white rounded-lg py-2 px-4 focus:outline-none"
                             />
                         </div>
@@ -132,8 +132,8 @@ const SongModal = ({ isOpen, onClose, onSubmit, song = null }) => {
                         <label className="text-xs font-medium text-gray-400 uppercase">Audio URL</label>
                         <input 
                             type="text" 
-                            value={formData.audioUrl}
-                            onChange={e => setFormData({...formData, audioUrl: e.target.value})}
+                            value={formData.audio_url}
+                            onChange={e => setFormData({...formData, audio_url: e.target.value})}
                             className="w-full bg-[#2d2d2d] border border-transparent focus:border-accent/50 text-white rounded-lg py-2 px-4 focus:outline-none"
                         />
                     </div>

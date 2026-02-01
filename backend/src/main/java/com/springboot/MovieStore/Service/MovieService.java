@@ -4,6 +4,7 @@ import com.springboot.MovieStore.Entity.MovieEntity;
 import com.springboot.MovieStore.Repository.MovieRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.data.domain.Sort;
 import java.util.List;
 
 @Service
@@ -12,7 +13,7 @@ public class MovieService {
     private MovieRepository movieRepository;
 
     public List<MovieEntity> getAllMovies() {
-        return movieRepository.findAll();
+        return movieRepository.findAll(Sort.by(Sort.Direction.DESC, "movie_id"));
     }
 
     public MovieEntity getMovieById(Long id) {

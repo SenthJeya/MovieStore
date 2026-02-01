@@ -8,7 +8,7 @@ const MovieModal = ({ isOpen, onClose, onSubmit, movie = null }) => {
         director: '',
         duration: '',
         language: '',
-        releaseYear: '',
+        release_year: '',
         rating: '',
         poster_url: '',
         trailer_url: '',
@@ -22,7 +22,7 @@ const MovieModal = ({ isOpen, onClose, onSubmit, movie = null }) => {
                 director: movie.director || '',
                 duration: movie.duration || '',
                 language: movie.language || '',
-                releaseYear: movie.releaseYear || '',
+                release_year: movie.release_year || '',
                 rating: movie.rating || '',
                 poster_url: movie.poster_url || '',
                 trailer_url: movie.trailer_url || '',
@@ -34,7 +34,7 @@ const MovieModal = ({ isOpen, onClose, onSubmit, movie = null }) => {
                 director: '',
                 duration: '',
                 language: '',
-                releaseYear: '',
+                release_year: '',
                 rating: '',
                 poster_url: '',
                 trailer_url: '',
@@ -61,7 +61,7 @@ const MovieModal = ({ isOpen, onClose, onSubmit, movie = null }) => {
             toast.error("Language is required!");
             return;
         }
-        if (!formData.releaseYear) {
+        if (!formData.release_year) {
             toast.error("Release year is required!");
             return;
         }
@@ -138,8 +138,8 @@ const MovieModal = ({ isOpen, onClose, onSubmit, movie = null }) => {
                             </label>
                             <input 
                                 type="number" 
-                                value={formData.releaseYear}
-                                onChange={e => setFormData({...formData, releaseYear: parseInt(e.target.value) || ''})}
+                                value={formData.release_year}
+                                onChange={e => setFormData({...formData, release_year: parseInt(e.target.value) || ''})}
                                 className="w-full bg-[#2d2d2d] border border-transparent focus:border-accent/50 text-white rounded-lg py-2 px-4 focus:outline-none"
                             />
                         </div>

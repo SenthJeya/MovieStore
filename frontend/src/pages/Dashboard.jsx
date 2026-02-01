@@ -10,6 +10,10 @@ const Dashboard = () => {
     const [searchTerm, setSearchTerm] = useState('');
 
     useEffect(() => {
+        document.title = "MovieStore | Home";
+    }, []);
+
+    useEffect(() => {
         fetch('http://localhost:8080/movies')
             .then(res => res.json())
             .then(data => {
@@ -22,11 +26,13 @@ const Dashboard = () => {
             });
     }, []);
 
-    const filteredMovies = movies.filter(movie => 
-        movie.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        movie.director.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        movie.language.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    const filteredMovies = [...movies]
+        .sort((a, b) => b.movie_id - a.movie_id)
+        .filter(movie => 
+            movie.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            movie.director.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            movie.language.toLowerCase().includes(searchTerm.toLowerCase())
+        );
 
     return (
         <div className="min-h-screen bg-[#121212] flex flex-col">
@@ -118,7 +124,7 @@ const Dashboard = () => {
                                     <h3 className="text-lg font-bold mb-1 truncate group-hover:text-accent transition-colors">{movie.title}</h3>
                                     <p className="text-sm text-gray-400 flex items-center justify-between">
                                         <span>{movie.language}</span>
-                                        <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> {movie.releaseYear}</span>
+                                        <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> {movie.release_year}</span>
                                     </p>
                                 </div>
                             </div>

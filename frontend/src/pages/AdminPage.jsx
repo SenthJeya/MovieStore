@@ -11,6 +11,10 @@ import { toast } from 'react-toastify';
 const AdminPage = () => {
     const [activeTab, setActiveTab] = useState('movies');
     const [movies, setMovies] = useState([]);
+
+    useEffect(() => {
+        document.title = "MovieStore | Admin Panel";
+    }, []);
     const [isMovieModalOpen, setIsMovieModalOpen] = useState(false);
     const [editingMovie, setEditingMovie] = useState(null);
 
@@ -407,7 +411,7 @@ const AdminPage = () => {
                                             </div>
                                             <div>
                                                 <h4 className="font-bold text-white">{song.title}</h4>
-                                                <p className="text-xs text-gray-400">{song.musicDirector} • {song.duration}</p>
+                                                <p className="text-xs text-gray-400">{song.music_director} • {song.duration}</p>
                                             </div>
                                         </div>
                                         <div className="flex items-center gap-3">
@@ -484,12 +488,12 @@ const AdminPage = () => {
                                     <div key={mc.actor.actor_id} className="p-4 flex items-center justify-between hover:bg-white/5">
                                         <div className="flex items-center gap-4">
                                             <img 
-                                                src={mc.actor.profilePhotoUrl || 'https://via.placeholder.com/150'} 
-                                                alt={mc.actor.firstName} 
+                                                src={mc.actor.profile_photo_url || 'https://via.placeholder.com/150'} 
+                                                alt={mc.actor.first_name} 
                                                 className="w-12 h-12 rounded-full object-cover border border-white/10"
                                             />
                                             <div>
-                                                <h4 className="font-bold text-white">{mc.actor.firstName} {mc.actor.lastName}</h4>
+                                                <h4 className="font-bold text-white">{mc.actor.first_name} {mc.actor.last_name}</h4>
                                                 <p className="text-xs text-accent">Role: {mc.role}</p>
                                             </div>
                                         </div>
@@ -522,7 +526,7 @@ const AdminPage = () => {
                                             <option value="">Choose an actor...</option>
                                             {actors.map(actor => (
                                                 <option key={actor.actor_id} value={actor.actor_id}>
-                                                    {actor.firstName} {actor.lastName}
+                                                    {actor.first_name} {actor.last_name}
                                                 </option>
                                             ))}
                                         </select>
@@ -620,12 +624,12 @@ const AdminPage = () => {
 
                             {activeTab === 'movies' && (
                                 <div className="space-y-4">
-                                    {movies.map(movie => (
+                                    {[...movies].sort((a, b) => b.movie_id - a.movie_id).map(movie => (
                                         <div key={movie.movie_id} className="bg-[#121212] p-4 rounded-xl flex flex-col sm:flex-row items-center gap-6 border border-white/5 hover:border-white/10 transition-colors">
                                             <img src={movie.poster_url} alt={movie.title} className="w-16 h-24 object-cover rounded shadow-md" />
                                             <div className="flex-1 text-center sm:text-left">
                                                 <h3 className="text-xl font-bold text-white">{movie.title}</h3>
-                                                <p className="text-sm text-gray-400">{movie.director} • {movie.releaseYear}</p>
+                                                <p className="text-sm text-gray-400">{movie.director} • {movie.release_year}</p>
                                             </div>
                                             <div className="flex items-center gap-3">
                                                  <button 
@@ -667,12 +671,12 @@ const AdminPage = () => {
                                     {actors.map(actor => (
                                         <div key={actor.actor_id} className="bg-[#121212] p-6 rounded-2xl border border-white/5 hover:border-white/10 transition-all flex items-center gap-4">
                                             <img 
-                                                src={actor.profilePhotoUrl || 'https://via.placeholder.com/150'} 
-                                                alt={actor.firstName} 
+                                                src={actor.profile_photo_url || 'https://via.placeholder.com/150'} 
+                                                alt={actor.first_name} 
                                                 className="w-16 h-16 rounded-full object-cover border-2 border-white/10"
                                             />
                                             <div className="flex-1">
-                                                <h3 className="font-bold text-white leading-tight">{actor.firstName} {actor.lastName}</h3>
+                                                <h3 className="font-bold text-white leading-tight">{actor.first_name} {actor.last_name}</h3>
                                                 <p className="text-xs text-gray-500 mt-1">{actor.nationality} • {actor.dob}</p>
                                                 <div className="flex gap-2 mt-3">
                                                     <button 
