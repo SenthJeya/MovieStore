@@ -4,8 +4,8 @@ import com.springboot.MovieStore.Entity.MovieEntity;
 import com.springboot.MovieStore.Repository.MovieRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.data.domain.Sort;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class MovieService {
@@ -13,7 +13,9 @@ public class MovieService {
     private MovieRepository movieRepository;
 
     public List<MovieEntity> getAllMovies() {
-        return movieRepository.findAll(Sort.by(Sort.Direction.DESC, "movie_id"));
+        return movieRepository.findAll().stream()
+                .sorted((a, b) -> b.getMovie_id().compareTo(a.getMovie_id()))
+                .collect(Collectors.toList());
     }
 
     public MovieEntity getMovieById(Long id) {

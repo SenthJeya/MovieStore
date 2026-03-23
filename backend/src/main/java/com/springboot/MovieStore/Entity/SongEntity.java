@@ -38,20 +38,6 @@ public class SongEntity {
     @JsonProperty("audio_url")
     private String audioUrl;
 
-    public SongEntity() {
-    }
-
-    public SongEntity(Long id, MovieEntity movie, String title, String duration, int trackNumber, String musicDirector, String lyricist, String audioUrl) {
-        this.id = id;
-        this.movie = movie;
-        this.title = title;
-        this.duration = duration;
-        this.trackNumber = trackNumber;
-        this.musicDirector = musicDirector;
-        this.lyricist = lyricist;
-        this.audioUrl = audioUrl;
-    }
-
     public Long getId() {
         return id;
     }
